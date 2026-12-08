@@ -169,7 +169,8 @@ export default {
 
         getUrl: function(url) {
             if (/^https?:\/\/[a-z0-9.-]+\/?$/ig.test(url) 
-            || /^https:\/\/shows\.acast\.com\/.*/ig.test(url)) {
+            || /^https:\/\/shows\.acast\.com\/.*/ig.test(url)
+            || /^https?:\/\/(?:www\.)?ted\.com\/podcasts\/?(?:[?#]|$)/i.test(url)) {
                 // Skip domain without path like "https://audiocollective.ted.com/"
                 // Skip domain like shows.acast.com/ttd/episodes/tid159494tid
                 return;
