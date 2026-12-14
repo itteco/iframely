@@ -4,6 +4,7 @@
     import * as fs from 'fs';
     import * as crypto from 'crypto';
     import * as urlLib from 'url';
+    import jsonxml from 'jsontoxml';
 
     import log from './logging.js';
     export { log };
@@ -15,6 +16,38 @@
 
     const __filename = fileURLToPath(import.meta.url);
     const __dirname = dirname(__filename);
+
+    // Prepares a JSON value for `jsontoxml`:
+    //  - skips `undefined` and `null` values (otherwise printed as text);
+    //  - turns an array into one child element per item, named by the
+    //    singular of the parent key (`messages` -> `<message>`).
+    //    Example: `{messages: ['a', 'b']}` gives
+    //    `<messages><message>a</message><message>b</message></messages>`,
+    //    while plain `jsontoxml` gives `<messages>ab</messages>`.
+    function prepareForXml(value, itemName) {
+        if (Array.isArray(value)) {
+            return value.map(item => ({ name: itemName, text: item }));
+        }
+        if (value && typeof value === 'object') {
+            var result = {};
+            Object.keys(value).forEach(key => {
+                if (value[key] != null) {
+                    result[key] = prepareForXml(value[key], key.replace(/s$/, ''));
+                }
+            });
+            return result;
+        }
+        return value;
+    }
+
+    export function jsonToXml(obj) {
+        return jsonxml(prepareForXml(obj), {
+            escape: true,
+            xmlHeader: {
+                standalone: true
+            }
+        });
+    }
 
     export function NotFound(message, messages) {
 

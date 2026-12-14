@@ -1,4 +1,4 @@
-import { cacheMiddleware, NotFound, HttpError, IframelyError } from './utils.js';
+import { cacheMiddleware, NotFound, HttpError, IframelyError, jsonToXml } from './utils.js';
 import CONFIG from './config.loader.js';
 global.CONFIG = CONFIG;
 
@@ -11,7 +11,6 @@ if (!CONFIG.baseAppUrl) {
 }
 
 import express from 'express';
-import jsonxml from 'jsontoxml';
 
 const app = express();
 
@@ -106,12 +105,7 @@ function respondWithError(req, res, code, message, messages, iframely_error) {
 
   if (req.query.format === 'xml') {
 
-    var xmlError = jsonxml(err, {
-      escape: true,
-      xmlHeader: {
-        standalone: true
-      }
-    });
+    var xmlError = jsonToXml(err);
 
     res.sendCached('text/xml', xmlError, {
       code: code,

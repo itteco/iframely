@@ -6,7 +6,6 @@ import * as iframelyUtils from '../../lib/utils.js';
 import * as oembedUtils from '../../lib/oembed.js';
 import * as whitelist from '../../lib/whitelist.js';
 import * as pluginLoader from '../../lib/loader/pluginLoader.js';
-import jsonxml from 'jsontoxml';
 import * as url from 'url';
 import * as apiUtils from './utils.js';
 
@@ -498,15 +497,12 @@ export default function(app) {
                 targetWidthForResponsive: getIntParam(req, 'width')
             });
 
+            oembed.messages = ['aaa', 'bbb'];
+
             if (req.query.format === "xml") {
 
-                var out = jsonxml({
+                var out = utils.jsonToXml({
                     oembed: oembed
-                }, {
-                    escape: true,
-                    xmlHeader: {
-                        standalone: true
-                    }
                 });
 
                 res.sendCached('text/xml', out);
