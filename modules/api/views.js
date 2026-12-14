@@ -497,8 +497,6 @@ export default function(app) {
                 targetWidthForResponsive: getIntParam(req, 'width')
             });
 
-            oembed.messages = ['aaa', 'bbb'];
-
             if (req.query.format === "xml") {
 
                 var out = utils.jsonToXml({
