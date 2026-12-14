@@ -11,7 +11,7 @@ if (!CONFIG.baseAppUrl) {
 }
 
 import express from 'express';
-import * as jsonxml from 'jsontoxml';
+import jsonxml from 'jsontoxml';
 
 const app = express();
 
