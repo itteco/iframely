@@ -6,7 +6,7 @@ import * as iframelyUtils from '../../lib/utils.js';
 import * as oembedUtils from '../../lib/oembed.js';
 import * as whitelist from '../../lib/whitelist.js';
 import * as pluginLoader from '../../lib/loader/pluginLoader.js';
-import * as jsonxml from 'jsontoxml';
+import jsonxml from 'jsontoxml';
 import * as url from 'url';
 import * as apiUtils from './utils.js';
 
