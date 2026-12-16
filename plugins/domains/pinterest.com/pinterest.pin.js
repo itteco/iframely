@@ -8,39 +8,37 @@ export default {
     ],
 
     // https://developers.pinterest.com/docs/web-features/widgets/
-    getLink: function(urlMatch, iframe, options) {
+    getLink: function(urlMatch, meta, options) {
 
-        if (iframe.query?.id) {
+        var og = meta.og || {};
+        var hide_description = options.getRequestOptions('pinterest.hide_description', false);
 
-            var hide_description = options.getRequestOptions('pinterest.hide_description', false);
-
-            return {
-                type: CONFIG.T.text_html,
-                rel: [CONFIG.R.app, CONFIG.R.ssl, CONFIG.R.inline],
-                template: "pinterest.widget",
-                template_context: {
-                    url: `${urlMatch[1]}/pin/${urlMatch[2]}`,
-                    title: "Pinterest Image",
-                    type: "embedPin",
-                    width: null,
-                    height: null,
-                    pinWidth: null,
-                    hideDescription: hide_description
-                },
-                // Pinterest doesn't show description with any settings as of Oct 6, 2020
-                /*
-                options: {
-                    hide_description: {
-                        label: 'Hide description',
-                        value: hide_description
-                    }
-                },
-                */
-                'aspect-ratio': iframe.width && iframe.height ? iframe.width / iframe.height : 1/1,
-                'padding-bottom': 96,
-                'max-width': 600
-            };
-        }
+        return {
+            type: CONFIG.T.text_html,
+            rel: [CONFIG.R.app, CONFIG.R.ssl, CONFIG.R.inline],
+            template: "pinterest.widget",
+            template_context: {
+                url: `${urlMatch[1]}/pin/${urlMatch[2]}`,
+                title: "Pinterest Image",
+                type: "embedPin",
+                width: null,
+                height: null,
+                pinWidth: null,
+                hideDescription: hide_description
+            },
+            // Pinterest doesn't show description with any settings as of Oct 6, 2020
+            /*
+            options: {
+                hide_description: {
+                    label: 'Hide description',
+                    value: hide_description
+                }
+            },
+            */
+            'aspect-ratio': og.image && og.image.width && og.image.height ? og.image.width / og.image.height : 1/1,
+            'padding-bottom': 96,
+            'max-width': 600
+        };
     },
 
     getData: function (og, options) {
