@@ -57,9 +57,23 @@ export default {
                 };
 
             } else if (/episode/.test(iframe.src) && /* isVideo */ !!iframe.width) { // 100% width for audio episodes is not set in `iframe`
-                player.media = iframe.height
-                    ? {'aspect-ratio' : iframe.width / iframe.height}
-                    : {height: COMPACT_PLAYER_HEIGHT}
+                // Video episodes are full size by default; compact is the audio player without `/video`
+                var compact_video = options.getRequestOptions('spotify.compact', options.getRequestOptions('players.horizontal', false));
+
+                player.options.compact = {
+                    label: CONFIG.L.horizontal,
+                    value: compact_video === true
+                };
+
+                if (compact_video === true) {
+                    player.href = iframe.src.replace(/\/video(?=[?#]|$)/, '');
+                    player.rel.push(CONFIG.R.audio);
+                    player.media = {height: COMPACT_PLAYER_HEIGHT};
+                } else {
+                    player.media = iframe.height
+                        ? {'aspect-ratio' : iframe.width / iframe.height}
+                        : {height: COMPACT_PLAYER_HEIGHT}
+                }
 
             // else /track/ or /show or audio /episode (the once without 100% width)
             } else { 
