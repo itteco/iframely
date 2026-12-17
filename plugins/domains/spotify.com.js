@@ -70,9 +70,7 @@ export default {
                     player.rel.push(CONFIG.R.audio);
                     player.media = {height: COMPACT_PLAYER_HEIGHT};
                 } else {
-                    player.media = iframe.height
-                        ? {'aspect-ratio' : iframe.width / iframe.height}
-                        : {height: COMPACT_PLAYER_HEIGHT}
+                    player.media = {height: NORMAL_PLAYER_HEIGHT};
                 }
 
             // else /track/ or /show or audio /episode (the once without 100% width)
