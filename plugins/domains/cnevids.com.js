@@ -18,9 +18,10 @@ export default {
     getLinks: function(urlMatch, cnevids) {
 
         const [w, h] = (cnevids.aspect_ratio || '16x9').split('x').map(Number);
+        const iu = cnevids.ad_unit ? `?iu=${cnevids.ad_unit}` : '';
 
         const links = [{
-            html: `<script async src="https://player-backend.cnevids.com/script/video/${urlMatch[1]}.js"></script>`,
+            html: `<script async src="https://player-backend.cnevids.com/script/video/${urlMatch[1]}.js${iu}"></script>`,
             rel: [CONFIG.R.player, CONFIG.R.iframely],
             'aspect-ratio': w && h ? w / h : 16 / 9
         }];
@@ -45,7 +46,7 @@ export default {
 
                 if (!error && data?.video) {
                     return cb(null, {
-                        cnevids: data.video
+                        cnevids: {...data.video, ad_unit: data.playerConfig?.fallbackAdUnitPath}
                     });
                 } else {
                     return cb(null, null);
@@ -56,6 +57,7 @@ export default {
 
     tests: [
         "https://player.cnevids.com/iframe/video/63e405dd0b117e23c330bedb",
-        "https://player-backend.cnevids.com/script/video/6377b8ddd81a3833f0ece818.js"
+        "https://player.cnevids.com/embed/5670377e94c05f43e9000000/51097beb8ef9aff9f5000008",
+        "http://player-backend.cnevids.com/iframe/video/54c5640161646d294c080000"
     ]
 };
