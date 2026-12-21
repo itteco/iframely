@@ -22,6 +22,7 @@ export default {
 
         const links = [{
             html: `<script async src="https://player-backend.cnevids.com/script/video/${urlMatch[1]}.js${iu}"></script>`,
+            type: CONFIG.T.text_html,
             rel: [CONFIG.R.player, CONFIG.R.iframely],
             'aspect-ratio': w && h ? w / h : 16 / 9
         }];
