@@ -178,7 +178,7 @@ export default {
             end = options.getRequestOptions('_end', (end && end[1]) || '');
 
             var parseTime = function (t) {
-                if (typeof t === 'array') {
+                if (Array.isArray(t)) {
                     t = t[1];
                 }
                 if (typeof t === "string" && !/^\d+$/.test(t)) {
