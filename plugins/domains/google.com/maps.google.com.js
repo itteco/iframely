@@ -3,9 +3,9 @@ import * as QueryString from "querystring";
 
 var TypeMap = {
     m: 'roadmap',
-    k: 'sattelite',
+    k: 'satellite',
     p: 'terrain',
-    k: 'hybrid'
+    h: 'hybrid'
 };
 
 function diameterToZoom (diameter) {
