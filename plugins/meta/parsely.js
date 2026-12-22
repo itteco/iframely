@@ -1,6 +1,6 @@
 export default {
 
-    highestPriority: low,
+    lowestPriority: true,
 
     provides: 'self',
 
