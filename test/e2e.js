@@ -47,6 +47,52 @@ describe('meta endpoint', function() {
         });
   });
 
+  it('should return the publication date and not the date of the last update', function(done) {
+    targetMockedServer.on({
+      method: 'GET',
+      path: '/testdates',
+      reply: {
+        status:  200,
+        headers: { 'content-type': 'text/html' },
+        body: '<html><head>' +
+              '<meta property="og:updated_time" content="2026-09-08T06:03:58+07:00" />' +
+              '<meta property="article:published_time" content="2025-05-16T14:06:20+07:00" />' +
+              '<meta property="article:modified_time" content="2026-09-08T06:03:58+07:00" />' +
+              '</head><body>Hi there!</body></html>'
+      }
+    });
+
+    var url = TARGET_MOCKED_SERVER_BASEURL + '/testdates';
+    request(BASE_IFRAMELY_SERVER_URL)
+        .get('/iframely?url=' + url)
+        .end(function(err, res) {
+          expect(res.body.meta.date).to.equal('2025-05-16T07:06:20.000Z');
+          done(err);
+        });
+  });
+
+  it('should return the date of the last update if there is no other date', function(done) {
+    targetMockedServer.on({
+      method: 'GET',
+      path: '/testupdated',
+      reply: {
+        status:  200,
+        headers: { 'content-type': 'text/html' },
+        body: '<html><head>' +
+              '<meta property="og:updated_time" content="2026-09-08T06:03:58+07:00" />' +
+              '</head><body>Hi there!</body></html>'
+      }
+    });
+
+    var url = TARGET_MOCKED_SERVER_BASEURL + '/testupdated';
+    request(BASE_IFRAMELY_SERVER_URL)
+        .get('/iframely?url=' + url)
+        .end(function(err, res) {
+          expect(res.body.meta.date).to.equal('2026-09-07T23:03:58.000Z');
+          done(err);
+        });
+  });
+
   it('should handle 404 responses in target urls', function(done) {
     targetMockedServer.on({
       method: 'GET',
