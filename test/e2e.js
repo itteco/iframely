@@ -47,6 +47,45 @@ describe('meta endpoint', function() {
         });
   });
 
+  it('should return 404 from reader.js for a page without reader html', function(done) {
+    targetMockedServer.on({
+      method: 'GET',
+      path: '/testnoreader',
+      reply: {
+        status:  200,
+        headers: { 'content-type': 'text/html' },
+        body: "<html><body>Hi there!</body></html>"
+      }
+    });
+
+    var url = TARGET_MOCKED_SERVER_BASEURL + '/testnoreader';
+    request(BASE_IFRAMELY_SERVER_URL)
+        .get('/reader.js?url=' + url)
+        .end(function(err, res) {
+          expect(res.status).to.equal(404);
+          expect(res.body.error.code).to.equal(404);
+          done(err);
+        });
+  });
+
+  it('should keep the target error in reader.js', function(done) {
+    targetMockedServer.on({
+      method: 'GET',
+      path: '/testreader410',
+      reply: {
+        status:  410
+      }
+    });
+
+    var url = TARGET_MOCKED_SERVER_BASEURL + '/testreader410';
+    request(BASE_IFRAMELY_SERVER_URL)
+        .get('/reader.js?url=' + url)
+        .end(function(err, res) {
+          expect(res.status).to.equal(410);
+          done(err);
+        });
+  });
+
   it('should handle 404 responses in target urls', function(done) {
     targetMockedServer.on({
       method: 'GET',

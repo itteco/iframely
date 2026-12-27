@@ -306,8 +306,11 @@ export default function(app) {
                         dataMode: getBooleanParam(req, 'dataMode'),
                     }, function(error, data) {
 
-                        if (!data || !data.safe_html) {
-                            error = 404;
+                        if (!error && !data?.safe_html) {
+                            error = {
+                                code: 'http error',
+                                responseCode: 404
+                            };
                         }
 
                         cb(error, data && data.safe_html);
