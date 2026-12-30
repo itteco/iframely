@@ -22,7 +22,8 @@ export default {
         }
     },
 
-    getData: function(url, cheerio) {
+    // Cached with the meta, so the page isn't fetched again (core's lib/withCache.js).
+    withCache: function(url, cheerio) {
         var $img = cheerio("#comic img");
         if ($img.length === 1) {
             return {
