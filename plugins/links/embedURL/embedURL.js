@@ -7,24 +7,19 @@ export default {
     getData: function(url, __allowEmbedURL, cheerio, decode, utils) {
 
         /* Let's try to find ld+json in the body first. */
-        const ldSelector = 'script[type="application/ld+json"]:contains("VideoObject"), script[type="application/ld&#x2B;json"]:contains("VideoObject")'
+        const ldSelector = 'body script[type="application/ld+json"]:contains("VideoObject"), body script[type="application/ld&#x2B;json"]:contains("VideoObject")'
         var $script = cheerio(ldSelector).first(); // embedURL can be embedurl, embedUrl, etc.\
 
         if ($script.length === 1) {
             try {
                 const ld = utils.parseLDSource($script.html(), decode, url);
-                if (ld && __allowEmbedURL !== 'skip_ld') {
+                const json = utils.parseSchemaVideoObject(ld);
+
+                if (json) {
                     return {
-                        ld: ld
-                    }
-                } else if (ld) {
-                    const json = utils.findMainLdObjectWithVideo(ld);
-                    if (json) {
-                        return {
-                            schemaVideoObject: json
-                        }
-                    } // else check microformats, ex.: cbssports
-                }
+                        schemaVideoObject: json
+                    };
+                } // else check microformats, ex.: cbssports
             } catch (ex) {
                 // broken json, c'est la vie
                 // let's try microformats instead
