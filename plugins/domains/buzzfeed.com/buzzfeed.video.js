@@ -10,8 +10,9 @@ export default {
         "*"
     ],    
 
-    // Cached with the meta (core's lib/withCache.js).
-    withCache: function(cheerio, __isBuzzFeedVideo, cb) {
+    withCache: true,
+
+    getData: function(cheerio, __isBuzzFeedVideo, cb) {
 
         var $el = cheerio('.js-placeholder-link');
 

@@ -4,6 +4,8 @@ export default {
 
     provides: 'schemaVideoObject',
 
+    withCache: true,
+
     getData: function(url, __allowEmbedURL, cheerio, decode, utils) {
 
         /* Let's try to find ld+json in the body first. */
@@ -12,7 +14,7 @@ export default {
 
         if ($script.length === 1) {
             try {
-                const ld = utils.parseLDSource($script.html(), decode, url);
+                const ld = utils.parseLDSource(decode($script.html()), url);
                 const json = utils.parseSchemaVideoObject(ld);
 
                 if (json) {
