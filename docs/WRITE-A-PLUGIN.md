@@ -38,6 +38,7 @@ Plugins are node.js modules with attributes and functions defined by iframely en
  - **tests** - array of test urls to test plugin work. This is not used yet.
  - **lowestPriority** - marks plugin's getMeta method with low priority.
  - **highestPriority** - marks plugin's getMeta method with highest priority.
+ - **withCache** - `true` caches the result of plugin's getData with the page meta. See [Caching getData](#caching-getdata).
 
 `TODO: add links to sections`
 
@@ -64,9 +65,22 @@ Here is the list of all available default requirements:
  - **oembed** - parsed oembed 1.0 (if available for page).
  - **html** - entire page response decoded to UTF-8.
  - **$selector** - jquery wrapper of page. Useful for fast accessing some page data by element class, e.g. `$selector('.item').text()`.
+ - **cheerio** - [cheerio](https://cheerio.js.org/) wrapper of the whole page, e.g. `cheerio('.item').text()`.
+ - **scripts** - the page's inline `<script>` elements as `[{ type, id, text, inHead }]`, read without building a DOM. `text` is already decoded to UTF-8. Use it instead of **cheerio** when you only need scripts (JSON-LD, a JSON state).
  - **cb** - this is result callback. If method requires **cb** - it means method is asynchronous. Engine will wait calling of **cb**. Without **cb** - method must return object synchronously.
 
 Plugin can provide custom requirements using **getData** method. See [plugin.getData](#plugingetdata) for details.
+
+#### Caching getData
+
+A **getData** that reads the page would fetch the page on every request, even when the meta is cached. Instead, its result is cached with the page meta:
+
+ - always, when it requires **scripts**;
+ - when the plugin has `withCache: true` and it requires **cheerio** or **readability**.
+
+Its other requirements can only be **url**, **urlMatch**, **meta**, **decode**, **utils**, **cb**, **options** (with `withCache: true` only) and `__` params. The result must be plain JSON.
+
+On a cached page, the result comes from the cache and getData doesn't run. So don't add `withCache: true` when getData sets something on **options**, when its result depends on request options, or when another plugin provides the same data for the same URLs.
 
 Here is engine algorithm to work with plugins:
 
