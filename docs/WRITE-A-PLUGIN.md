@@ -67,6 +67,7 @@ Here is the list of all available default requirements:
  - **$selector** - jquery wrapper of page. Useful for fast accessing some page data by element class, e.g. `$selector('.item').text()`.
  - **cheerio** - [cheerio](https://cheerio.js.org/) wrapper of the whole page, e.g. `cheerio('.item').text()`.
  - **scripts** - the page's inline `<script>` elements as `[{ type, id, text, inHead }]`, read without building a DOM. `text` is already decoded to UTF-8. Use it instead of **cheerio** when you only need scripts (JSON-LD, a JSON state).
+ - **cheerioSelect** - **cheerio** of only the elements a plugin selects, built while the page streams in, without a DOM of the whole page. `cheerioSelect('a[rel="license"]')` returns a cheerio selection of the matches. Selectors are read from the plugins' code, so write them as string literals in `cheerioSelect('...')` calls. They can use a tag, `#id`, `[attr]`, `[attr="value"]` and commas, no combinators. The matches are detached from the page, so `.parent()` and the like don't reach it. `cheerioSelect.bodyTextLength` is the length of the body's text. See `lib/cheerioSelect.js`.
  - **cb** - this is result callback. If method requires **cb** - it means method is asynchronous. Engine will wait calling of **cb**. Without **cb** - method must return object synchronously.
 
 Plugin can provide custom requirements using **getData** method. See [plugin.getData](#plugingetdata) for details.
@@ -76,7 +77,7 @@ Plugin can provide custom requirements using **getData** method. See [plugin.get
 A **getData** that reads the page would fetch the page on every request, even when the meta is cached. Instead, its result is cached with the page meta:
 
  - always, when it requires **scripts**;
- - when the plugin has `withCache: true` and it requires **cheerio** or **readability**.
+ - when the plugin has `withCache: true` and it requires **cheerio**, **cheerioSelect** or **readability**.
 
 Its other requirements can only be **url**, **urlMatch**, **meta**, **decode**, **utils**, **cb**, **options** (with `withCache: true` only) and `__` params. The result must be plain JSON.
 
