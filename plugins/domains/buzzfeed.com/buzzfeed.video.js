@@ -10,6 +10,8 @@ export default {
         "*"
     ],    
 
+    withCache: true,
+
     getData: function(cheerio, __isBuzzFeedVideo, cb) {
 
         var $el = cheerio('.js-placeholder-link');

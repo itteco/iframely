@@ -22,6 +22,8 @@ export default {
         }
     },
 
+    withCache: true,
+
     getData: function(url, cheerio) {
         var $img = cheerio("#comic img");
         if ($img.length === 1) {
